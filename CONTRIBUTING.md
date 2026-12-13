@@ -1,13 +1,10 @@
 ![Contributors Wanted](https://img.shields.io/badge/contributors-wanted-brightgreen)
-![Passion-Driven](https://img.shields.io/badge/project-passion--driven-blueviolet)
 
-**Looking for contributors!**
-
-We welcome people who have as much passion for what they do as we have for what we do! Whether your interests are in protocols, teaching and education, communication and outreach, design and user experience (UX), logic and programming, open source advocacy, web accessibility, information architecture, standards development, documentation and technical writing, community building, security and privacy, data visualization, semantic web and linked data, automation and DevOps, digital sustainability, creative coding and digital art, or any related field—your enthusiasm and expertise can help shape the future of the web. Join us!
+We welcome contributions across protocols, education, communication, UX design, programming, accessibility, information architecture, standards development, technical writing, security, data visualization, linked data, automation, and related areas.
 
 # Contributing to Spin the Web
 
-Thank you for your interest in contributing! We welcome contributions from everyone, following these principles:
+Thank you for your interest in contributing. Contributions are expected to follow these principles:
 
 - **Integrity, transparency, and respect**
 - **Open collaboration and inclusivity**
@@ -17,58 +14,58 @@ Thank you for your interest in contributing! We welcome contributions from every
 
 ## How to Contribute
 
-Spin the Web thrives on the creativity and expertise of contributors from many backgrounds. 
+Spin the Web relies on contributors across several technical and documentation disciplines.
 
 ### WBOL Schema
 
-WBOL (Webbase Ontology Language) is the heart of Spin the Web, much like HTML is for the traditional web. WBOL is designed to evolve, allowing deeper, more articulated, and precise ways of describing new behaviors and web experiences. Contributors can help shape the future of WBOL by proposing new schema elements, refining existing ones, or suggesting improvements for clarity and expressiveness. If you have ideas for new features, want to address limitations, or are interested in standards development, your input is highly valued. By contributing to the WBOL schema, you help ensure that Spin the Web remains flexible, powerful, and relevant as the web itself evolves.
+WBOL (Webbase Ontology Language) is the core specification language of Spin the Web, serving a role comparable to HTML for the traditional web. Contributors can propose new schema elements, refine existing definitions, or improve specification clarity and validation rules. Contributions to the WBOL schema help keep the specification clear, extensible, and maintainable.
 
 ### Webspinner Architecture
 
-A webspinner is like a server-side web browser: it interprets WBOL (Webbase Ontology Language) in much the same way a browser interprets HTML. The Spin the Web project's Webspinner implementation uses Node.js, but webspinners can be implemented in any language. Webspinners are responsible for handling routing, authorizing users, rendering content, and executing dynamic behaviors as described by WBOL. This architecture enables flexible, secure, and scalable delivery of web portals, making it possible to build rich, data-driven experiences on the server side and deliver them to any client.
+A webspinner acts as a server-side runtime that interprets WBOL (Webbase Ontology Language) and renders portal interfaces. The Spin the Web project's reference Webspinner implementation uses Node.js, though webspinners can be implemented in any language. Webspinners handle routing, user authorization, content rendering, and dynamic behaviors defined in WBOL, enabling server-rendered, data-driven portals to be delivered to any client.
 
-If you are interested in server architecture, runtime environments, or building the next generation of web infrastructure, your expertise can help shape the evolution of webspinners and the broader Spin the Web ecosystem.
+Contributors interested in server architecture, runtime environments, or declarative web-portal infrastructure can participate in developing and testing webspinners.
 
 ### Spin the Web Studio
 
-Spin the Web Studio is a webbaselet designed to allow users to modify webbases directly through an interactive interface. Defined in WBOL and powered by the webspinner, the Studio provides tools for editing, configuring, and managing the structure and content of webbases in real time. This enables both technical and non-technical users to collaboratively build and refine web portals without needing to write code manually.
+Spin the Web Studio is a webbaselet for editing webbases through an interactive interface. Defined in WBOL and executed by the webspinner, the Studio provides tools for editing, configuring, and managing webbase structure and content without writing XML manually.
 
-If you are interested in building intuitive editing tools, real-time collaboration features, or enhancing the user experience for web portal creators, contributing to Spin the Web Studio is a great way to make an impact.
+Contributors interested in visual editing tools, collaborative workflows, or Studio usability can help develop and refine Spin the Web Studio.
 
 ### Design
 
-Storytelling and animation are powerful ways to communicate what Spin the Web does and why it matters. If you have a passion for visual storytelling, illustration, or animation, your creativity can help bring the project’s mission and technology to life. Designing engaging narratives, explainer videos, or interactive demos can make complex ideas accessible and inspire new contributors and users. Whether you want to craft a story, animate a process, or visualize the impact of Spin the Web, your work will help shape how the world understands and connects with this project.
+Diagrams, illustrations, and animations help explain how Spin the Web works. Contributors in visual design can produce architecture diagrams, explainer videos, or interactive demos that clarify core concepts for users and developers.
 
 ### UI/UX
 
-If you are passionate about UI/UX, your skills are especially valuable. In our project, a “content” is a dynamic data unit that communicates with a connector, receives a JSON response, and renders in a specific way—such as a table, list, Gantt chart, plot, tree, or graph. UI/UX contributors help design and prototype adaptable, accessible, and visually engaging components for these data types. Your work ensures that users can interact with complex, dynamic data in intuitive and meaningful ways. We encourage you to bring new ideas for visualizations, improve user flows, and test usability with real data and users. Your contributions will directly shape how people experience and understand the web through Spin the Web.
+In Spin the Web, a "content" unit communicates with a connector, receives a JSON response, and renders in a specific format—such as a table, list, Gantt chart, plot, tree, or graph. UI/UX contributors design and prototype adaptable, accessible, and consistent components for these content types, improve user flows, and conduct usability testing with real data.
 
 ### Communication
 
-Spin the Web is an open initiative to redefine how we describe, implement, and deliver web portals. It addresses the complexity and fragmentation of current web development by introducing a new standard—WBOL (Webbase Ontology Language)—that enables creators to describe entire web portals in a clear, modular, and collaborative way. By abstracting content, data, and presentation, Spin the Web empowers both technical and non-technical contributors to participate in building rich web experiences.
+Spin the Web is an open project for describing, implementing, and running web portals using WBOL. By separating content, data connectors, and presentation, it allows both technical and non-technical contributors to work on portal definitions.
 
-If you are passionate about communicating ideas, sharing project updates, or engaging with the broader community, your skills are essential. You can help by writing blog posts, sharing news on social media, participating in discussions, or answering questions. Your contributions will help make Spin the Web visible, approachable, and impactful for everyone.
+Contributors can also assist by writing release notes or technical articles, sharing project updates, participating in discussions, and answering questions.
 
 ### Teaching
 
-One of the project’s core goals is to make the web more accessible—not just in terms of usability for people with disabilities, but also by lowering the barriers for anyone to learn and contribute to web technology. If you enjoy teaching, you can help by creating tutorials, recording videos, leading workshops, or mentoring new contributors. Your efforts will empower others to understand and use Spin the Web, growing our community and impact.
+The project aims to make web portal development easier to learn and adopt. Contributors can create tutorials, record instructional videos, lead workshops, or mentor new contributors.
 
 ### Documentation
 
-A web portal is a unified, interactive gateway to information, services, and resources—often aggregating content from multiple sources and presenting it in a cohesive, user-friendly interface. Unlike a single-purpose website, a web portal brings together diverse data, tools, and user experiences under one roof, enabling users to access, manage, and interact with a wide range of content and functionality.
+A web portal aggregates data, services, and tools from multiple sources into a single interface.
 
-The fundamental parts of a web portal typically include:
-- **Content units**: Dynamic modules that fetch and display data from various connectors, such as tables, lists, charts, or custom visualizations.
-- **Navigation**: Menus, links, and structures that help users move between different sections and features.
-- **User management**: Authentication, authorization, and personalization features that tailor the experience to each user.
-- **Integration points**: Connectors to external systems, APIs, or services that enrich the portal’s capabilities.
-- **Presentation layer**: The visual and interactive design that brings everything together in an accessible, engaging way.
+The core components of a web portal typically include:
+- **Content units**: Dynamic modules that fetch and display data from connectors, such as tables, lists, charts, or custom visualizations.
+- **Navigation**: Menus, links, and structures for moving between portal sections and features.
+- **User management**: Authentication, authorization, and role-based configuration.
+- **Integration points**: Connectors to external systems, APIs, or services that extend portal functionality.
+- **Presentation layer**: Layout and visual styling that present content in an accessible, consistent way.
 
-If you enjoy clarifying concepts, writing clear explanations, or creating diagrams and examples, your documentation skills are invaluable. Help us make Spin the Web and web portals understandable for everyone!
+Clear explanations, worked examples, and architecture diagrams are welcome in the documentation.
 
 ---
 
-If you have ideas, spot bugs, or want to improve documentation or community resources, please open an issue or submit a pull request. Every contribution—large or small—helps us build a better, more open web.
+To report bugs, propose changes, or improve documentation, open an issue or submit a pull request.
 
 ## Code of Conduct
 All contributors must follow our [Code of Conduct](CODE_OF_CONDUCT.md).
