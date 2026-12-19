@@ -1,58 +1,46 @@
-
 # Governance – Spin the Web
 
-Spin the Web is an independently initiated open-source project managed transparently. At present, the project is unfunded and maintained through voluntary contributions from its maintainers and community. A long-term objective is to establish sponsorship or institutional funding to support ongoing development and maintenance.
+Spin the Web is an independently initiated, volunteer-maintained open-source project governed transparently in public. Funding is currently unfunded; future institutional sponsorship may support ongoing maintenance without restricting open licensing.
 
-## Mission
-To promote digital transformation, open standards, and social impact through open collaboration and transparent funding.
+## Decision-Making
 
-- Major decisions are made by community consensus and core contributors
+- Major technical and specification changes are decided by core contributors through public issues and review.
+- Governance, specifications, and release notes are documented openly.
 
 ## Design Principles
 
-### Integration Principle
+### Orchestration Principle
 
-Spin the Web promotes a composition-first architecture: applications expose REST backends and are presented in portals via WBOL-defined webbaselets, enabling a consistent and accessible user experience across systems. This principle is inclusive of both open and paid software. Participation does not require relinquishing licensing models; REST interactions can be monitored and reported using transparent, privacy-respecting telemetry to support usage insights, accountability, and potential sponsorship.
+Spin the Web favors orchestration over replacement. Autonomous backends—REST/OData APIs, SQL and NoSQL databases, mail servers, read-only filesystems, Node launchers, and AI-built services—connect through standardized Webspinner connectors and are composed into portals via WBOL webbaselets. Both open-source and commercial backends are supported without changing their licensing or internal architecture.
 
 ### AI-Assisted Development
 
-WBOL is a formal, machine-readable description of portals. The project supports AI-assisted development under explicit review, licensing, and privacy rules. Tools and agents may use WBOL and standardized REST backends to scaffold webbaselets, validate configurations, propose UX variants, generate tests and documentation, and assist with refactoring. Both open and paid software are supported; REST interactions can be monitored via transparent, privacy-respecting telemetry.
+WBOL provides a machine-readable contract for tooling and agents. AI usage in the project follows four rules:
 
-- Human-in-the-loop: all AI-assisted changes must be reviewed by a human maintainer.
-- Licensing: AI-generated code and assets must be compatible with project licenses.
-- Privacy: do not share sensitive data with external tools; follow our telemetry policy.
-- Traceability: PRs using AI should note it in the description when material.
+- **Human authority:** All AI-assisted changes require human review before merge or save; runtime RBV enforces access, never prompts.
+- **License compatibility:** Generated code, schemas, and documentation must comply with the target repository's license.
+- **Zero-live-data boundaries:** Assistants and `ai_agent` sessions operate on structure, schemas, and metadata—never unredacted live records or credentials.
+- **Traceability:** Material AI assistance should be noted in pull requests.
 
 ## Roles
-- **Core Contributors:** Trusted members with merge rights and decision authority
-- **Community Contributors:** Anyone participating via issues, PRs, or discussions
 
-- Regular public updates on project status
+- **Core Contributors:** Maintainers with merge rights and release authority.
+- **Community Contributors:** Participants contributing via issues, pull requests, discussions, documentation, or webbaselets.
 
-- All governance and decisions are open and documented
+## Stakeholder Summary
 
-## Audience Overviews
+### Technical Leadership (CTO)
 
-This section summarizes how Spin the Web's modular architecture and governance model apply to technical and organizational stakeholders.
+Webspinner is a declarative Node.js runtime executing version-controlled WBOL models. Each webbaselet packages structure, layouts, localization, and logical connector requirements while credentials stay isolated in host connector configuration.
 
-### For the CTO
+- Centralized RBV enforcement across pages, WebSocket updates, actions, APIs, and `stw.agent.v1`.
+- Schema-validated WBOL `1.1` modules (`Apache-2.0`) reusable across portals.
+- Copyleft runtime (`AGPL-3.0-or-later`) preventing closed-source network forks.
 
-Webspinner acts as a declarative runtime for portal front-ends. Each webbaselet packages its own interface, dependencies, and configuration. Conventions and policies are documented in the Book, while the Node.js Webspinner runtime instantiates modules on demand and enforces role- and context-based access rules.
+### Executive Leadership (CEO)
 
-Technical capabilities:
-- Version-controlled delivery of UI components
-- Fine-grained access controls and feature flags tied to user roles
-- Reuse of versioned, schema-validated WBOL modules
-
-### For the CEO
-
-Spin the Web separates portal specification (WBOL and the Book) from runtime execution (Webspinner). Organizations can share approved webbaselets across departments to reuse UI and integration work while keeping layout and access policies consistent across customer- and staff-facing interfaces.
-
-Organizational effects:
-- Aligns digital initiatives with centralized governance
-- Reduces duplicated development through module reuse
-- Supports declarative, policy-driven deployment
-- Enables shared maintenance funded through optional sponsorship
+Spin the Web decouples portal specification (WBOL) from backend vendors and runtime execution (Webspinner). Organizations unify customer, supplier, partner, and employee workflows inside one role-governed portal while keeping core systems replaceable.
 
 ## Amendments
-This document may be updated by consensus of core contributors and the community.
+
+This document may be updated by consensus of core contributors and community review.

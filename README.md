@@ -1,25 +1,25 @@
 # Spin the Web
 
-Spin the Web is an open, personally-driven project for digital transformation and open web standards. All development and governance are managed openly and transparently.
+Spin the Web is an open-source project for **systems orchestration through portals**, combining the declarative **WBOL** (Webbase Ontology Language) specification with the **Webspinner** runtime.
 
-## Integration Principle
+## Orchestration Principle
 
-Software should integrate directly into web portals. New applications are encouraged to expose a REST backend so they can be composed via WBOL and presented through webbaselets with a consistent, accessible UX. This principle supports both open and paid software; REST interactions can be monitored and governed transparently. See [MISSION.md](./MISSION.md#integration-principle) for details.
+Autonomous applications, databases, APIs, and AI-built services remain independent. Portals orchestrate their interfaces, access policies, and workflows through WBOL connectors and reusable webbaselets without replacing or tightly coupling underlying backends. See [MISSION.md](./MISSION.md#orchestration-principle).
 
-## Mission
-See [MISSION.md](./MISSION.md)
+## Documentation
 
-## Governance
-See [GOVERNANCE.md](./GOVERNANCE.md)
-
-## Contributing
-See [CONTRIBUTING.md](./CONTRIBUTING.md)
-
-## Code of Conduct
-See [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md)
+- [Mission](./MISSION.md)
+- [Roadmap](./ROADMAP.md)
+- [Governance](./GOVERNANCE.md)
+- [Contributing](./CONTRIBUTING.md)
+- [Code of Conduct](./CODE_OF_CONDUCT.md)
 
 ## Community
+
 - [GitHub Issues](https://github.com/spintheweb/project/issues)
 
-## License
-Content and code are released under open licenses. See individual files for details.
+## Licensing
+
+- **Runtime & tooling (`webspinner`, `assistant`, `migration`, `training`):** `AGPL-3.0-or-later`
+- **Specifications & reusable modules (`schemas`, `webbaselets`):** `Apache-2.0`
+- **Book & project documentation (`book`, `project`):** `CC BY-SA 4.0`

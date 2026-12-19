@@ -1,21 +1,18 @@
-
 # Mission
 
-Spin the Web provides open-source specifications and tools for building, sharing, and maintaining web portals using shared standards rather than proprietary, single-vendor architectures.
+Spin the Web provides open-source specifications and runtime software for **systems orchestration through portals**, replacing fragmented single-vendor UIs and siloed tools with a unified, declarative, role-governed web layer.
 
-Our mission is to:
+Objectives:
 
-- Develop and maintain the Webbase Ontology Language (WBOL) as an open specification for describing web portals, making complex portals easier to construct, maintain, and extend.
-- Provide tools such as Webspinner and Spin the Web Studio that enable both technical and non-technical users to design, configure, and manage portal content.
-- Maintain an open contributor community where developers, designers, educators, and technical writers can participate in developing and documenting the project.
-- Maintain transparent governance, open licensing, and accessible documentation.
+- Maintain **WBOL** (Webbase Ontology Language) under `Apache-2.0` as an XML specification for portal structure, role-based visibility (RBV), governance metadata, connector bindings, and presentation.
+- Maintain **Webspinner** and **Spin the Web Studio** under `AGPL-3.0-or-later` so the runtime remains 100% open source and network-deployed modifications remain shareable.
+- Provide reusable domain **webbaselets** under `Apache-2.0` that bind logical connector contracts to host portal credentials.
+- Keep governance, architecture decisions, and documentation transparent under `CC BY-SA 4.0`.
 
-Spin the Web is a volunteer-maintained open-source project focused on interoperable, standards-based web portals.
+## Orchestration Principle
 
-## Integration Principle
+Systems should stay autonomous and composable behind a portal. Existing and newly built backends—SQL and NoSQL databases, REST/OData APIs, mail servers, read-only filesystems, Node launchers, and AI-generated services—retain their own data and domain logic. WBOL coordinates them through uniform connectors, RBV authorization, and modular webbaselets rather than replacing or duplicating backend internals.
 
-Software should integrate directly into web portals. New applications are encouraged to expose a REST backend so they can be composed into portals via WBOL with a consistent, accessible user experience. For example, an ERP with a REST backend and a webbaselet-defined frontend can be added to a portal alongside other systems without rewriting the core application.
+## Agent-Ready Architecture
 
-## AI-Assisted Development
-
-Because WBOL is a formal, machine-readable description of a portal—its content, connectors, and presentation—automation and AI tools can participate in the development lifecycle. Agents and tools can read WBOL to scaffold webbaselets, propose UX variants, validate configurations, generate tests and documentation, and assist with refactoring portal structures. Combined with standardized REST backends, this keeps interactions predictable, auditable, and reviewable while maintaining code quality and accessibility.
+Because WBOL is a formal, machine-readable model of a portal's structure, access rules, metadata, and connector contracts, both developer assistants and external AI agents can inspect portals safely. Through the read-only `ai_agent` role and the zero-live-data `stw.agent.v1` contract, agents read structure and governance metadata while authority remains strictly in the Webspinner runtime. Generated edits remain structured proposals reviewed and applied explicitly by developers.
