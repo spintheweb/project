@@ -14,6 +14,15 @@ Autonomous applications, databases, APIs, and AI-built services remain independe
 - [Contributing](./CONTRIBUTING.md)
 - [Code of Conduct](./CODE_OF_CONDUCT.md)
 
+## Architecture and AI development
+
+- [Shared AI instructions](./AGENTS.md)
+- [Architectural principles](./architecture/principles.md)
+- [Repository responsibilities and sources](./architecture/repository-map.md)
+- [Cross-repository dependencies](./architecture/dependencies.md)
+- [AI instruction integration](./architecture/assistant-integration.md)
+- [Decision and proposal workflow](./decisions/README.md)
+
 ## Community
 
 - [GitHub Issues](https://github.com/spintheweb/project/issues)
