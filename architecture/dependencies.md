@@ -11,11 +11,11 @@ changing an integration.
 | `webspinner` | `webspinner/webbaselets` | Common and Studio are project-managed built-in modules maintained inside the Webspinner repository, not in the external domain-module repository. |
 | `webspinner` | `assistant` | Optional, separate loopback service integrated through the reserved assistant connector and shared token; it is not required for ordinary runtime use. |
 | `webspinner` | `webbaselets` | The runtime loads WBOL webbaselets; reusable modules declare logical connector requirements and the host supplies connector configuration. |
-| `migration` | `schemas`, `webspinner` | Migration design describes validation with the schema and reuse of Webspinner's WBOL parser and WBLL compiler. Confirm the current design and implementation before relying on specifics. |
+| `migration` | `schemas`, `webspinner` | Migration emits WBOL targeting `schemas/wbol.xsd` (external XSD validation) and validates outputs in code by importing Webspinner's WBOL parser and WBLL compiler. Confirm the current design and implementation before relying on specifics. |
 | `book` | `schemas`, `webspinner` | The book documents WBOL/WBPL/WBLL specifications and runtime architecture; it is documentation, not a runtime dependency. |
 | `assistant` | `training` | The assistant can consume an explicitly configured verified knowledge bundle; local development may read the sibling training knowledge directory. The training repository is private. |
 | `training` | `assistant` | The knowledge bundle command requires the Assistant repository as a sibling checkout. |
-| `training` | `schemas`, `webspinner` | Validation uses the WBOL XSD from `schemas` and Webspinner's WBLL parser; the evaluation harness expects Webspinner as a sibling checkout. |
+| `training` | `schemas`, `webspinner` | WBOL examples target `schemas/wbol.xsd` (external/manual XSD validation); the current evaluation harness checks extracted WBLL layouts using Webspinner's WBLL parser and expects Webspinner as a sibling checkout. |
 | `project`, `.github` | Other repositories | Governance and contributor guidance link to implementation and specification repositories; these links do not create an automatic checkout or instruction inheritance. |
 
 ## Dependency and compatibility practice

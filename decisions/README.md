@@ -6,6 +6,17 @@ setup; the index below is intentionally empty. Existing Mission, Governance,
 schema, runtime, and book documents remain authoritative for their subject
 matter; they are not retroactively described as ADRs.
 
+## When an ADR is required
+
+Create and obtain approval for a central ADR before implementing changes that:
+
+- Modify the WBOL XML vocabulary, namespace, or `wbol.xsd` validation rules.
+- Introduce or change cross-repository contracts (for example, `webspinner` ↔ `assistant`, `webbaselets` connector contracts, or `stw.agent.v1`).
+- Alter security, authentication, RBV enforcement, or zero-live-data privacy boundaries.
+- Add or change built-in roles, reserved connectors, or breaking runtime/HTTP/WebSocket API behavior.
+
+Routine bug fixes, internal refactors, documentation clarifications, and non-breaking single-repository changes that stay within existing contracts do not require a central ADR.
+
 ## ADR statuses
 
 - **Proposed** — draft under discussion; not authorization to implement.

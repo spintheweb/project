@@ -37,6 +37,7 @@ Autonomous applications, databases, APIs, and AI-built services remain independe
 
 ## Licensing
 
-- **Runtime & tooling (`webspinner`, `assistant`, `migration`, `training`):** `AGPL-3.0-or-later`
-- **Specifications & reusable modules (`schemas`, `webbaselets`):** `Apache-2.0`
+- **Runtime & tooling (`webspinner`, `assistant`, `migration`):** `AGPL-3.0-or-later`
+- **Specifications, reusable modules & org config (`schemas`, `webbaselets`, `.github`):** `Apache-2.0`
 - **Book & project documentation (`book`, `project`):** `CC BY-SA 4.0`
+- **Private training corpus (`training`):** Proprietary (all rights reserved; not for redistribution)
