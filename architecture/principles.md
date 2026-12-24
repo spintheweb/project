@@ -20,11 +20,11 @@ documented principles, not newly invented or retroactively recorded ADRs.
    authorization checks belong at the Webspinner trust boundary; prompt
    instructions are not authorization. Follow the
    [runtime security rules](https://github.com/spintheweb/webspinner/blob/main/wiki/Security.md)
-   and [governance policy](../GOVERNANCE.md#ai-assisted-development).
+   and [governance policy](../GOVERNANCE.md#copilot-assisted-development).
 5. **Protect private data and credentials.** AI-assisted work uses structure,
    schemas, and metadata—not unredacted live records or secrets. Human review
    is required for AI-generated changes. See
-   [governance](../GOVERNANCE.md#ai-assisted-development) and the
+   [governance](../GOVERNANCE.md#copilot-assisted-development) and the
    [assistant's data boundary](https://github.com/spintheweb/assistant/blob/master/README.md).
 6. **Keep specifications authoritative and singular.** Do not copy schema,
    language, or runtime details into this governance layer. Link to the

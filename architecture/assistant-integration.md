@@ -32,8 +32,10 @@ when an assistant is opened in another repository.
    repository-wide instructions on GitHub surfaces are needed. Point it to
    the local `AGENTS.md` and avoid maintaining a second copy of the
    architecture.
-4. Add or update repository-specific guidance only with that repository's
-   maintainers. No other repository is changed by this initial setup.
+4. Add or update repository-specific guidance with that repository's
+   maintainers. Skip extra files where local instructions add no value; do not
+   create organization-wide templates unless they provide a clear maintenance
+   benefit.
 
 Do not use symlinks or assume a parent directory shared by local checkouts:
 contributors and hosted assistants may open a single repository in isolation.

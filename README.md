@@ -2,6 +2,14 @@
 
 Spin the Web is an open-source project for **systems orchestration through portals**, combining the declarative **WBOL** (Webbase Ontology Language) specification with the **Webspinner** runtime.
 
+## Copilot Assisted Development
+
+Spin the Web is a Copilot Assisted open-source project. GitHub Copilot
+supports architectural reasoning, design, implementation, testing,
+documentation, and maintenance. People retain architectural authority,
+technical decisions, code acceptance, and project governance. See the
+[AI-assisted development policy](./GOVERNANCE.md#copilot-assisted-development).
+
 ## Orchestration Principle
 
 Autonomous applications, databases, APIs, and AI-built services remain independent. Portals orchestrate their interfaces, access policies, and workflows through WBOL connectors and reusable webbaselets without replacing or tightly coupling underlying backends. See [MISSION.md](./MISSION.md#orchestration-principle).

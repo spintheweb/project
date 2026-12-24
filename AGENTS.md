@@ -53,3 +53,6 @@ See [MISSION.md](./MISSION.md) and the [architecture sources](./architecture/).
 See [decision and proposal workflow](./decisions/README.md),
 [proposal conventions](./proposals/README.md), and
 [assistant integration guidance](./architecture/assistant-integration.md).
+The project's
+[Copilot Assisted Development policy](./GOVERNANCE.md#copilot-assisted-development)
+defines human accountability and AI-provider neutrality.

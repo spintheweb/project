@@ -25,6 +25,14 @@ Contributions are welcome across specification design, runtime engineering, conn
 
 Open an issue or pull request in the relevant repository. Include tests for runtime or schema changes, and note material AI assistance in the PR description.
 
+## AI-assisted contributions
+
+AI tools are welcome but optional. Contributors remain responsible for their
+submissions: review and verify generated code and documentation, and run the
+repository's normal validation. AI-generated tests do not replace those
+checks. Architectural approval and security-review requirements are described
+in the [Governance](./GOVERNANCE.md#copilot-assisted-development).
+
 ## Code of Conduct
 
 All contributors must follow [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md).
