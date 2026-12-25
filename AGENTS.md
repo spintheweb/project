@@ -6,6 +6,11 @@ bindings, and presentation; Webspinner interprets WBOL and enforces runtime
 behavior. Portals compose autonomous backends rather than replacing them.
 See [MISSION.md](./MISSION.md) and the [architecture sources](./architecture/).
 
+## WBOL development
+
+- When developing WBOL fragments, never modify `stwClient.js`.
+- Keep `stwClient.js` strictly generic; never add webbase- or webbaselet-specific code to it.
+
 ## Rules for architectural work
 
 - Treat existing specifications and repository documentation as authoritative
