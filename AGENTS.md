@@ -6,6 +6,14 @@ bindings, and presentation; Webspinner interprets WBOL and enforces runtime
 behavior. Portals compose autonomous backends rather than replacing them.
 See [MISSION.md](./MISSION.md) and the [architecture sources](./architecture/).
 
+## Writing style
+
+- Use US English.
+- Write in a clean, minimalist, technically precise style. Prioritize clarity,
+  conciseness, information density, and logical structure. Maintain a neutral,
+  professional tone. Eliminate redundancy, ambiguity, conversational filler,
+  and decorative language. Be comprehensive where necessary, but never verbose.
+
 ## WBOL development
 
 - When developing WBOL fragments, never modify `stwClient.js`.
