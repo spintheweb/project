@@ -16,8 +16,16 @@ See [MISSION.md](./MISSION.md) and the [architecture sources](./architecture/).
 
 ## WBOL development
 
-- When developing WBOL fragments, never modify `stwClient.js`.
-- Keep `stwClient.js` strictly generic; never add webbase- or webbaselet-specific code to it.
+- When creating, editing, or building `.wbol` files, do not modify Webspinner
+  runtime logic, client scripts, or stylesheets (`stwSpinner.js`,
+  `stwComponents/`, `stwContents/`, `stwElements/`, `stwScripts/`,
+  `stwStyles/`). Rely on existing documented Webspinner runtime capabilities.
+- Keep `stwClient.js` strictly generic; never add webbase- or
+  webbaselet-specific code to it.
+- If a `.wbol` change (including built-in `stwCommon.wbol` or `stwStudio.wbol`)
+  requires a missing runtime or API capability, stop and report the gap instead
+  of modifying Webspinner code unprompted. When API adaptation is approved,
+  prefer extending existing endpoints cleanly rather than adding new routes.
 
 ## Rules for architectural work
 
