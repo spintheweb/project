@@ -71,6 +71,38 @@
 			fetch("/visits.php", { method: "POST" }).catch(
 				() => {},
 			);
+
+			window.addEventListener("load", async () => {
+				const params = new URLSearchParams(window.location.search);
+				if (params.get("mode") !== "labs") return;
+
+				const labsUrl = "https://labs.spintheweb.org/";
+				const controller = new AbortController();
+				const timeoutId = setTimeout(() => controller.abort(), 5000);
+
+				try {
+					await fetch(labsUrl, {
+						method: "HEAD",
+						mode: "no-cors",
+						cache: "no-store",
+						signal: controller.signal,
+					});
+					clearTimeout(timeoutId);
+					window.location.replace(labsUrl);
+				} catch {
+					clearTimeout(timeoutId);
+					const banner = document.createElement("div");
+					banner.className = "note";
+					banner.setAttribute("role", "alert");
+					banner.textContent = "labs.spintheweb.org is currently offline";
+					const main = document.querySelector("main.content");
+					if (main) {
+						main.prepend(banner);
+					} else {
+						document.body.prepend(banner);
+					}
+				}
+			});
 		</script>
 
 		<style>
