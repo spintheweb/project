@@ -1,9 +1,9 @@
 # ADR-0001: Publish WBPL, WBLL, and Connector Schemas in `schemas`
 
 - **Identifier:** ADR-0001
-- **Status:** Proposed
-- **Date:** 2026-12-29
-- **Decision authority / approval reference:** Unresolved until approved
+- **Status:** Accepted
+- **Date:** 2026-12-31
+- **Decision authority / approval reference:** Approved by Giancarlo Trevisan (project maintainer / core contributor) on 2026-12-31
 - **Affected repositories:** `schemas`, `webspinner`, `book`, `migration`, `assistant`, `project`
 - **Related ADRs:** None
 
@@ -45,7 +45,7 @@ None remaining before approval. The following choices have been settled for revi
 
 ## Decision
 
-**Proposed decision** (not yet approved): Adopt **Alternative 3** in two phases in the [`schemas`](https://github.com/spintheweb/schemas) repository under `Apache-2.0`, published under `https://spintheweb.org/schemas/`:
+**Accepted decision:** Adopt **Alternative 3** in two phases in the [`schemas`](https://github.com/spintheweb/schemas) repository under `Apache-2.0`, published under `https://spintheweb.org/schemas/`:
 
 - **Phase 1 — Formal syntax grammars (W3C EBNF):**
   - `wbpl.ebnf` (`WBPL 1.0`, `https://spintheweb.org/schemas/wbpl.ebnf`): formal grammar for WBPL placeholders, value lists, optional `[...]` / `{...}` clauses, and escaping.

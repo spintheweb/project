@@ -59,6 +59,7 @@ Proposed and record the question.
 
 | ID | Title | Status | Affected repositories | Record |
 | --- | --- | --- | --- | --- |
+| ADR-0001 | Publish WBPL, WBLL, and Connector Schemas in `schemas` | Accepted | `schemas`, `webspinner`, `book`, `migration`, `assistant`, `project` | [ADR-0001-wbpl-wbll-connector-schemas.md](./ADR-0001-wbpl-wbll-connector-schemas.md) |
 
 The first actual ADR should use `ADR-0001-<short-title>.md`; the template
 itself is not a decision record.
