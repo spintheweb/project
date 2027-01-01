@@ -37,17 +37,7 @@
 
 ### Unresolved questions
 
-The core shape (`lookup` matching `d()`, `tags` initialized from SQL-delimited pairs, and `p()`/`q()` chaining on `e()`) is established in this draft; the following contract details remain to be finalized before approval:
-
-1. **Delimited-pair syntax and initial `lookup` label resolution:**
-   - What is the canonical delimiter format for SQL-provided `(key, label)` pairs in `tags` (e.g., item delimiter and key/label separator) and the submitted wire format (delimited keys only vs. pairs)?
-   - On initial render of an existing record, how should `e('lookup;...')` obtain the display label for its current key value: accepting the same delimited `key<sep>label` pair from SQL, querying the referenced lookup table server-side on render, or supporting both?
-2. **Row-data exposure and cell rendering:**
-   - Should clicking a row read only columns explicitly rendered/declared by the table's `<layout>` (preventing accidental exposure of omitted SQL columns), or automatically expose all query columns except the bound key column?
-   - Should dropdown table cells escape HTML by default (XSS-safe), or honor `<layout>` markup as standard `STWTable` rendering does while still writing `.textContent` to sibling display targets?
-3. **Dynamic cascading parameters and `stwCommon` modal picker lifecycle:**
-   - For cascading lookups (where a sibling input changes client-side before submit), should live `e()` lookup requests automatically forward current sibling form field values alongside static `p()`/`q()` params, or use explicit dynamic parameter bindings?
-   - Should `stwCommon`'s modal picker (`c7l3gqALNq91WR27SuDuPp7`) be retained alongside `e('lookup;...')` or deprecated once implemented?
+None. All contract questions are resolved in this draft; explicit core-contributor approval is required before changing status to **Accepted**.
 
 ## Alternatives considered
 
@@ -58,46 +48,53 @@ The core shape (`lookup` matching `d()`, `tags` initialized from SQL-delimited p
    - *Pros:* Single-symbol declarative lookup without separate table contents.
    - *Cons:* Requires a new server-side lookup dispatch/token mechanism; duplicates SQL across forms that share the same lookup (e.g., 15 callers for one participant lookup); mixes multi-line SQL with WBLL quote/semicolon escaping; loses `<content>`-level RBV and `<layout>` control.
 3. **Replace `<datalist>` on `e()` with a table-content slug/UUID lookup rendering a clickable dropdown `<table>` (recommended):**
-   - *Pros:* Reuses existing WBOL `<content type="table">` nodes, RBV, `<query>` CDATA, `<layout>`, `resolveElementDestination()`, `p()`/`q()` chaining, and `stwWS` `PATCH`; eliminates inline trigger JS; shares lookups cleanly across forms; keeps inline `1;...` suggestions working with a consistent dropdown UI; naturally extends via `e('<format>;...')` (e.g., `tags`) to multi-select tag inputs.
-   - *Cons:* Breaks the unused `e('...;connector;query')` signature documented in `WBLL 1.0`; adds generic combobox/popover client logic to `stwClient.js`; requires settling the column-binding and `tags` serialization contracts.
+   - *Pros:* Reuses existing WBOL `<content type="table">` nodes, RBV, `<query>` CDATA, `<layout>`, `\A('data-...')`, `resolveElementDestination()`, `p()`/`q()` chaining, and `stwWS` `PATCH`; eliminates inline trigger JS and removes the `stwCommon` modal picker; shares lookups cleanly across forms; keeps inline `1;...` suggestions working with a consistent dropdown UI; composes orthogonally with `\a('multiple')` for multi-select chip inputs.
+   - *Cons:* Breaks the unused `e('...;connector;query')` signature documented in `WBLL 1.0`; adds generic combobox/popover client logic to `stwClient.js`; removes `c7l3gqALNq91WR27SuDuPp7` from `stwCommon.wbol`.
 
 ## Decision
 
-**Proposed decision (recommendation — not yet approved):** Adopt **Alternative 3** with two new `<format>` widget flavors (`lookup`, `tags`) and `p()`/`q()` chaining (`ep`, `epp`, `eq`):
+**Proposed decision (recommendation — pending final approval):** Adopt **Alternative 3** with one new `<format>` flavor (`select`), orthogonal `\a('multiple')` cardinality, explicit `\A('data-...')` row exposure, declared `p()` return-field mappings, and live `stwWS` `PATCH` reloading with sibling form context:
 
-1. **Drop HTML `<datalist>` rendering on `e()`** and replace it with a Webspinner-managed clickable dropdown `<table>` rendered in a top-layer popover anchored to the input.
+1. **Drop HTML `<datalist>` rendering on `e()`** and replace it with a Webspinner-managed clickable dropdown `<table>` rendered in a top-layer `popover="manual"` anchored directly below the input.
 2. **Replace `e('format;name;value;connector;query')` with a table-content reference and `p()`/`q()` chaining:**
    - `e('format;name;value;1;opt1;opt2;...')` remains valid and renders a 1-column client-filtered dropdown `<table>` (preserving free-text entry).
-   - `e('format;name;value;<table-slug-or-uuid>')` resolves a `type="table"` content via `resolveElementDestination()` and supports chained `p('key;value')` and `q('qs')` modifiers (WBLL `ep`, `epp`, `eq` — identical to `a()`, `b()`, and `o()`).
-3. **Define three input modes via `e('<format>;...')` (`args[0]`):**
-   - **Default (`""`, `text`, other HTML5 types, or numeric/date masks):** Suggestion mode (replaces `<datalist>`). Typing filters/queries the dropdown `<table>`; clicking fills the input (and any matching named sibling targets), while arbitrary typed text remains valid.
-   - **`lookup` (`e('lookup;name;value;<table-slug>')`):** Strict single-select lookup matching `d()`'s key/label model. The control binds to the key field (submitting the selected key via a backing hidden input while displaying the chosen label in the visible search input). The dropdown `<table>` hides the bound key column and shows all remaining columns; clicking a row (or pressing `Enter`) updates the key, display label, and any additional matching named sibling elements in the same form/row, then dispatches `input` and `change`. Unpicked edits clear the key or revert on blur rather than submitting a stale key. Downgrades to the display label in read-only mode.
-   - **`tags` (`e('tags;name;value;<table-slug>')`):** Multi-select chip/tag lookup mirroring `s()`, initialized from SQL-delimited `(key, label)` pairs. Clicking a row (or pressing `Enter`/`Space`) toggles that item on/off in the chip list (`aria-selected="true"`), updates the serialized backing field, keeps the dropdown `<table>` open, and preserves the current search filter so multiple matching rows can be toggled in one pass. Live `stwWS` `PATCH` responses re-mark any returned rows already present in the selected chips; removing a chip via its `×` unmarks the corresponding row if open. Close via `Escape`, `Tab`, or outside click. When used with `1;...` or no table source, supports free-text tag entry. Downgrades to read-only chips in non-interactive mode.
-4. **Live search over existing WebSocket `PATCH`:**
-   - Typing in the `<input>` sends a debounced `stwWS` `PATCH` for the resolved table content UUID with `?txt=<inputValue>` merged with chained `p()`/`q()` parameters (and sibling form context per Unresolved Question 3).
+   - `e('format;name;value;<table-slug-or-uuid>')` resolves a `type="table"` content via `resolveElementDestination()` and chains `p()` and `q()` modifiers (WBLL `ep`, `epp`, `eq`).
+3. **Row-data exposure and declared `p()` return-field mapping:**
+   - Lookup `<content type="table">` nodes explicitly expose selectable values on `<tr>` using standard WBLL `\A('data-itemCode="@@itemCode" data-itemDescription="@@itemDescription"')`. Omitted SQL columns are never exposed in the DOM, and standard `STWTable` cell formatting (`f('$#,##0.00')`, icons, `n()`, etc.) remains untouched inside the dropdown.
+   - Clicking inside the dropdown locates `event.target.closest("tr")`, reads mapped `data-*` attributes case-insensitively (`tr.getAttribute("data-" + attr.toLowerCase())`, ignoring internal `data-stw-*`), writes `.value` (and dispatches `input` and `change`) for form controls or `.textContent` for display elements (XSS-safe), and closes/removes the popover (in single-value mode).
+   - `p('localField;trDataAttr')` declares each return-field mapping (`localField ← tr[data-<trDataAttr>]`). Mappings are emitted on the input (e.g., `data-stw-map`) rather than sent as `PATCH` query parameters so they never collide with live sibling form field values.
+   - **Single-value default:** If no `p()` is declared on a single-value table-backed `e()`, Webspinner enforces/defaults `p('<name>;<name>')` (maps only `tr[data-<name>]` → the input itself; undeclared attributes are never distributed).
+   - **Multi-value (`\a('multiple')`) rule:** No default `p()` behavior applies; at least one `p()` must be declared. If none is declared, clicking a row does nothing.
+4. **Define orthogonal selection mode (`args[0]`) and cardinality (`\a('multiple')`):**
+   - **Default (`""`, `text`, other HTML5 types, or numeric/date masks):** Free-text suggestion mode (replaces `<datalist>`). Typing filters/queries the dropdown `<table>`; clicking distributes declared `p()` mappings, while arbitrary typed text remains valid. With `\a('multiple')`, supports multi-value free-text chip/tag entry (optionally assisted by `1;...` or table suggestions).
+   - **`select` (`e('select;name;value;<table-slug>')`):** Strict selection mode (emits `<input type="text">` with semantic attributes, never `<input type="select">`). Supports both visible-code + sibling-description forms (`e('select;itm;@@itemCode;/selections/items')p('itm;itemCode')p('desc;itemDescription')e(';desc;@@itemDescription')\a('readonly')`) and hidden-ID + visible-label forms (`h('id;@@id')e('select;name;@@name;/selections/customers')p('id;id')p('name;name')`) directly from normal SQL columns without hidden-input generation or SQL pair packing. Unpicked edits clear mapped sibling targets or revert on blur to prevent submitting stale values. Downgrades to the field's display value in read-only mode.
+   - **`select` + `\a('multiple')` (`e('select;name;value;<table-slug>')\a('multiple')`):** Multi-select chip/tag lookup matching `s()`'s comma-separated wire format (initial `raw.split(",")`, submitted `.join(",")`, read-only downgrade to comma-separated chips/values) and reusing `u()`'s `\a('multiple')` convention. Requires at least one `p()` (no default; if omitted, row clicks are a no-op). Each declared `p('localField;trDataAttr')` target maintains a parallel comma-separated list (supporting both single-target CSV like `e('select;items;@@items;/selections/items')p('items;itemCode')\a('multiple')` and paired hidden-key + visible-label CSV like `h('ids;@@ids')e('select;names;@@names;/selections/people')p('ids;id')p('names;name')\a('multiple')`, toggling or removing index `i` across all mapped targets in lockstep). Clicking a row (or pressing `Enter`/`Space`) toggles that item on/off in the chip list (`aria-selected="true"`), updates all mapped CSV fields, keeps the popover open, and preserves `txt` so multiple matching rows can be toggled in one pass. Live `stwWS` `PATCH` responses re-mark any returned rows already present in the selected chips; removing a chip via its `×` unmarks the corresponding row if open. Close via `Escape`, `Tab`, or outside click.
+5. **Live search and cascading parameters over existing WebSocket `PATCH`:**
+   - Interacting or typing in the `<input>` sends a debounced `stwWS` `PATCH` for the resolved table content UUID, merging current sibling form field values (matching `stwfilter`) + static `q(...)` parameters + `txt=<inputValue>`.
    - RBV visibility, query parameterization, and connector execution remain strictly server-side through the existing content-serving pipeline.
+6. **Remove `stwCommon` modal picker:** Remove `c7l3gqALNq91WR27SuDuPp7` from `webspinner/webbaselets/stwCommon.wbol` once `e('select;...')` is implemented and migrated callers are updated.
 
 ## Rationale
 
-- Referencing a `type="table"` content by slug/UUID and chaining `p()`/`q()` (`epp`, `eq`) aligns `e()` directly with WBLL's existing resource-composition symbols (`a`, `b`, `o`) instead of inventing a parallel query path.
-- Aligning `lookup` with `d()` and `tags` with `s()` eliminates manual `h` + `e` pairs in new WBOL and makes reusing a single table across multiple inputs in the same form unambiguous (the primary key/label columns always bind to the `e()` control itself, while extra named columns populate sibling elements).
-- Initializing `tags` from SQL-delimited pairs avoids extra initial lookup round-trips and matches existing SQL unpacking patterns (such as `dbo.fnUnpackAnagrafiche` in `WebCSAVI`).
-- Reserving only `lookup` and `tags` in `e('<format>;...')` mirrors `m('<format>;...')` (`wysiwyg`, `sql`, `json`, etc.), has zero collision with HTML5 input types or date/number masks, and keeps `<format>` focused on input semantics rather than presentation layout.
-- For `migration`, this collapses `eSitePopupList`, `eSitePopupListResponse` (including display and cascading-cookie callbacks), and `type="tags"` / `kvTags` into declarative WBLL with zero inline picker JS.
+- Modeling `e()p()q()` directly after `o()p()q()` and `stwfilter` (live `PATCH` reload with sibling form field context + `q()` + `txt`) eliminates parallel query mechanisms and handles cascading lookups declaratively with zero cookie or event-listener JS.
+- Using standard WBLL `\A('data-...')` on `<tr>` plus declared `p('localField;trDataAttr')` mappings keeps `<layout>` as the strict data-exposure boundary, separates raw data from formatted table display (`f('$#,##0.00')`), avoids hidden-input magic for single-select forms, and makes reusing one lookup table across multiple inputs in the same form unambiguous.
+- Enforcing `p('<name>;<name>')` when omitted on single-value inputs prevents unintended writes to sibling fields, while requiring explicit `p()` on `\a('multiple')` prevents accidental no-schema toggles.
+- Reserving only `select` in `e('<format>;...')` and reusing standard HTML `\a('multiple')` (matching `u()\a('multiple')` and `s()`) yields an orthogonal 2×2 matrix with zero collision against HTML5 input types or date/number masks.
+- Removing `c7l3gqALNq91WR27SuDuPp7` avoids maintaining two overlapping picker mechanisms in `webspinner` and `migration`.
 
 ## Consequences
 
 - **Benefits:**
-  - Declarative, zero-JS lookup and autocomplete across all Webspinner portals.
-  - Shared lookups remain single-source-of-truth `<content type="table">` definitions with independent RBV.
-  - Eliminates browser inconsistencies of native `<datalist>` and removes modal/trigger JS boilerplate from migrated WBOL.
+  - Declarative, zero-JS lookup, sibling auto-fill, cascading search, and multi-select chips across all Webspinner portals.
+  - Shared lookups remain single-source-of-truth `<content type="table">` definitions with independent RBV and explicit `\A('data-...')` row projection.
+  - Eliminates browser inconsistencies of native `<datalist>` and removes the `stwCommon` modal picker and modal-trigger JS boilerplate from migrated WBOL.
 - **Costs and risks:**
-  - Introduces combobox/popover interaction, keyboard accessibility (ARIA combobox/listbox or grid roles, focus management), debouncing, and stale-ID handling into `stwClient.js` and base stylesheets.
+  - Introduces combobox/popover interaction, keyboard accessibility (ARIA combobox/listbox or grid roles, focus management), debouncing, and stale-target handling into `stwClient.js` and base stylesheets.
   - Replacing `connector;query` with a table slug in `e()` is a breaking grammar change relative to the documented (though unused in project webbaselets) `WBLL 1.0` `e()` connector-query form.
-  - Shared table contents reused across multiple inputs in the same form require unambiguous primary-column binding (see Unresolved Question 1).
-- **Follow-up work and unresolved questions:**
-  - Resolve Unresolved Questions 1–3 before marking this ADR **Accepted**.
-  - Decide whether `stwCommon`'s modal picker (`c7l3gqALNq91WR27SuDuPp7`) is retained or deprecated once `e('lookup;...')` is implemented.
+  - Removing `c7l3gqALNq91WR27SuDuPp7` from `stwCommon.wbol` is a breaking change for any portal or migration output that explicitly targets that modal picker UUID.
+  - Forwarding all sibling form fields on live `PATCH` requests (matching `stwfilter`) means lookup requests include current form values in query parameters; lookup queries should bind only the parameters they expect and forms containing sensitive fields (e.g., passwords) must exclude `type="password"` inputs from lookup `PATCH` serialization.
+- **Follow-up work:**
+  - Obtain explicit core-contributor approval before marking this ADR **Accepted** and beginning cross-repository implementation.
 
 ## Compatibility implications
 
@@ -105,30 +102,32 @@ The core shape (`lookup` matching `d()`, `tags` initialized from SQL-delimited p
 - **WBLL (`schemas/wbll.ebnf`, `schemas/wbll-catalog.json`, `book`):**
   - Existing `e('format;name;value;1;...')` calls remain syntactically and functionally backward-compatible (upgraded from `<datalist>` to dropdown `<table>` with free-text preserved).
   - Any external portal relying on `e('format;name;value;connector;query')` is broken by substituting `<table-slug-or-uuid>` and must move the query into a `<content type="table">` node (requiring a `WBLL` version bump per ADR-0001's independent versioning policy, e.g., `WBLL 1.1`).
-- **`stwCommon` modal picker:** Unaffected unless explicitly retired in a follow-up step.
+- **`stwCommon` modal picker (`c7l3gqALNq91WR27SuDuPp7`):** Removed in the release implementing this ADR; existing callers must migrate to `e('select;...')`.
 - **Migration outputs:** Migrated portals targeting this feature will require the Webspinner release implementing it.
 
 ## Implementation requirements
 
-Execute only after explicit core-contributor approval of this ADR and resolution of Unresolved Questions 1–3:
+Execute only after explicit core-contributor approval of this ADR:
 
-1. **`schemas`:** Update `wbll.ebnf` and `wbll-catalog.json` (bumping WBLL spec version as approved) to reflect table-slug/UUID lookup targets, `p()`/`q()` chaining (`ep`, `epp`, `eq`) on `e()`, and the `lookup` and `tags` `<format>` flavors.
+1. **`schemas`:** Update `wbll.ebnf` and `wbll-catalog.json` (bumping WBLL spec version as approved) to reflect table-slug/UUID lookup targets, `p()`/`q()` chaining (`ep`, `epp`, `eq`) on `e()`, the `select` `<format>` flavor, and `\a('multiple')` support.
 2. **`webspinner`:**
-   - Extend `InputSymbol` in `stwComponents/stwWBLL.js` to resolve table-content slugs/UUIDs, implement `.p()` and `.q()`, handle `lookup` (key/label separation matching `d()`) and `tags` (SQL-delimited pair parsing and read-only chip downgrade), and emit semantic attributes instead of `<datalist>`.
-   - Add generic dropdown-table popover, debounced `stwWS` `PATCH`, keyboard navigation, row-click target binding, stale-key protection, and `tags` chip interaction in `stwScripts/stwClient.js` and base stylesheets; rebuild client assets (`npm run build:client` / `npm run dev:tasks`).
-   - Synchronize updated `schemas` artifacts and apply the approved disposition of `c7l3gqALNq91WR27SuDuPp7` in `webbaselets/stwCommon.wbol`.
-3. **`book`:** Update `part2-framework/wbll.tex` and `appendices/wbll-tokens.tex` to document table-backed `e()` lookups, `p()`/`q()` chaining (`epp`/`eq`), `lookup`, and `tags`.
-4. **`migration`:** Update `src/transform/wbll.js`, `src/transform/wbol.js`, `docs/design.md`, and `docs/esite-vs-stw-diff.md` to emit `e('lookup;...;<table-path>')` and `e('tags;...;<table-path>')` with `p()`/`q()`, removing generated modal-trigger JS.
+   - Extend `InputSymbol` in `stwComponents/stwWBLL.js` to resolve table-content slugs/UUIDs, implement `.p()` (declared `data-stw-map` mappings, defaulting to `<name>=<name>` on single-value inputs and no default on `\a('multiple')`) and `.q()` (static query params), handle `select` and `\a('multiple')` (including read-only downgrade and free-text multi-value chips), and emit semantic attributes instead of `<datalist>`.
+   - Add generic dropdown-table popover anchored below the input, debounced `stwWS` `PATCH` (forwarding sibling form fields excluding `type="password"` + `q()` + `txt`), keyboard navigation, `tr` `data-*` distribution via `data-stw-map`, stale-target protection, and `multiple` chip interaction in `stwScripts/stwClient.js` and base stylesheets; rebuild client assets (`npm run build:client` / `npm run dev:tasks`).
+   - Synchronize updated `schemas` artifacts and remove `c7l3gqALNq91WR27SuDuPp7` from `webbaselets/stwCommon.wbol` (and update any tests referencing it).
+3. **`book`:** Update `part2-framework/wbll.tex` and `appendices/wbll-tokens.tex` to document table-backed `e()` lookups, `p()`/`q()` chaining (`epp`/`eq`), `\A('data-...')` row exposure, `select`, and `\a('multiple')`.
+4. **`migration`:** Update `src/transform/wbll.js`, `src/transform/wbol.js`, `docs/design.md`, and `docs/esite-vs-stw-diff.md` to emit `\A('data-...')` on lookup tables and `e('select;...;<table-path>')p(...)` / `e('select;...;<table-path>')p(...)\a('multiple')`, removing `c7l3gqALNq91WR27SuDuPp7` modal-trigger JS generation.
 5. **`project`:** Upon approval, update `project/decisions/README.md` index and ADR status.
 
 ## Validation requirements
 
-- **`schemas`:** Updated `wbll.ebnf` and `wbll-catalog.json` validate cleanly against all existing webbaselets (`stwCommon.wbol`, `stwStudio.wbol`, sample portals) plus new table-lookup and `tags` fixtures.
+- **`schemas`:** Updated `wbll.ebnf` and `wbll-catalog.json` validate cleanly against all existing webbaselets (`stwCommon.wbol`, `stwStudio.wbol`, sample portals) plus new table-lookup and `\a('multiple')` fixtures.
 - **`webspinner`:** `npm test` passes, including unit and integration tests covering:
   - Inline `1;...` free-text dropdown behavior (preserving `stwCommon`/`stwStudio` forms).
-  - Table-slug/UUID lookup resolution, RBV enforcement on target table, debounced `stwWS` `PATCH` search, and `p()`/`q()` parameter forwarding.
-  - Same lookup table bound to multiple distinct inputs in one form, sibling display-element updates, cascading lookups, stale-ID handling, keyboard navigation, and popover rendering inside `<dialog>` and inline-edited table rows.
-  - `tags` multi-select toggle-in-place (`aria-selected` sync across live searches, chip removal, preserved filter text) and serialization.
+  - Table-slug/UUID lookup resolution, RBV enforcement on target table, debounced `stwWS` `PATCH` search forwarding sibling form fields (excluding password inputs) + `q()` + `txt`.
+  - Declared `p()` return-field distribution from `tr` `data-*` (case-insensitive, ignoring `data-stw-*`), default `p('<name>;<name>')` on single-value inputs, and explicit no-op when `p()` is omitted on `\a('multiple')`.
+  - Same lookup table bound to multiple distinct inputs in one form, sibling display-element updates, cascading lookups, stale-target handling, keyboard navigation, and popover rendering inside `<dialog>` and inline-edited table rows.
+  - `multiple` chip interaction (toggle-in-place, `aria-selected` sync across live searches, chip removal, preserved `txt` filter, free-text chips, and CSV serialization).
+  - Clean removal of `c7l3gqALNq91WR27SuDuPp7` from `stwCommon.wbol`.
 - **`migration`:** `npm test` passes with unit tests for all three eSite picker families; generated WBOL parses via Webspinner's `WBOL`, compiles all layouts via `STWLayout`, and passes external XSD 1.0 validation.
 
 ## Related documentation
